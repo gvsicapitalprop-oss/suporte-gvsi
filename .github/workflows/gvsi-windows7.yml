@@ -5,7 +5,8 @@
 # Esta é a versão "clássica" (interface Sciter, 32 bits), a mesma que o RustDesk publica para Windows 7,
 # copiada do job build-for-windows-sciter de flutter-build.yml (RustDesk 1.5.1), sem assinatura.
 # Mesmo servidor e mesma configuração da GVSI (libs/hbb_common); só a versão do aluno (GVSI_MODO=aluno).
-# Roda só quando alguém pede (workflow_dispatch): não pesa nos pushes do ramo gvsi.
+# Roda num ramo próprio (gvsi-win7, criado a partir do gvsi): enviar para ele compila só esta versão
+# e não pesa nos pushes do ramo gvsi. Para atualizar: levar o gvsi para o gvsi-win7 e enviar.
 name: Suporte GVSI - Windows 7
 env:
   LLVM_VERSION: 15.0.6
@@ -14,6 +15,9 @@ env:
   VERSION: 1.5.1
 on:
   workflow_dispatch: {}
+  push:
+    branches:
+      - gvsi-win7
 jobs:
   build-windows7:
     name: Windows 7 (x86, Sciter, aluno)
